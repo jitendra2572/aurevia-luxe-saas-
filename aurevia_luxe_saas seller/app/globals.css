@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 255 255 255;
+  --foreground: 15 23 42;
+  --gold: #D4AF37;
+  --gold-dark: #B8860B;
+}
+
+.dark {
+  --background: 10 10 10;
+  --foreground: 248 250 252;
+}
+
+body {
+  color: rgb(var(--foreground));
+  background: rgb(var(--background));
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    @apply tracking-tighter;
+  }
+}
+
+@layer components {
+  .dashboard-card {
+    @apply rounded-[3rem] border border-slate-100 bg-white p-12 shadow-premium-lg transition-all duration-700 hover:shadow-premium-xl dark:border-slate-800 dark:bg-black/40 dark:backdrop-blur-3xl;
+  }
+  
+  .btn-primary {
+    @apply flex items-center justify-center gap-3 rounded-2xl bg-slate-900 px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] text-white transition-all hover:scale-[1.05] active:scale-95 dark:bg-amber-600 shadow-2xl;
+  }
+  
+  .btn-secondary {
+    @apply flex items-center justify-center gap-3 rounded-2xl border border-slate-100 bg-white px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 transition-all hover:bg-slate-50 dark:border-slate-800 dark:bg-black/20 dark:text-slate-400 dark:hover:bg-slate-900;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-slate-100 bg-slate-50 px-6 py-5 text-sm font-bold outline-none transition-all focus:border-amber-500/30 focus:ring-4 focus:ring-amber-500/5 dark:border-slate-800 dark:bg-slate-900 dark:text-white placeholder:text-slate-300;
+  }
+  
+  .label-text {
+    @apply mb-3 block text-[9px] font-black uppercase tracking-[0.4em] text-slate-400;
+  }
+  
+  .table-th {
+    @apply px-10 py-8 text-left text-[9px] font-black uppercase tracking-[0.3em] text-slate-400 border-b border-slate-50 dark:border-slate-900/50;
+  }
+  
+  .table-td {
+    @apply px-10 py-8 text-sm font-bold text-slate-700 dark:text-slate-300 border-b border-slate-50 dark:border-slate-800/40;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 2px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-100 dark:bg-slate-800 rounded-full;
+  }
+
+  .gold-text {
+    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .btn-gold {
+    @apply flex items-center justify-center gap-3 rounded-2xl bg-[#D4AF37] px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] text-black transition-all hover:scale-[1.05] active:scale-95 shadow-2xl hover:bg-[#B8860B];
+  }
+}
+
+
+
+.animate-in {
+  animation: boutique-fade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes boutique-fade {
+  from { opacity: 0; transform: translateY(30px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+

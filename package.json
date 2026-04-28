@@ -1,0 +1,17 @@
+{
+  "name": "aurevia-luxe-saas-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install --prefix aurevia_luxe_saas && npm install --prefix \"aurevia_luxe_saas dashboard\" && npm install --prefix \"aurevia_luxe_saas seller\" && npm install --prefix \"aurevia_luxe_saas delivery\"",
+    "dev:main": "npm run dev --prefix aurevia_luxe_saas",
+    "dev:dashboard": "npm run dev --prefix \"aurevia_luxe_saas dashboard\"",
+    "dev:seller": "npm run dev --prefix \"aurevia_luxe_saas seller\"",
+    "dev:delivery": "npm run dev --prefix \"aurevia_luxe_saas delivery\"",
+    "dev": "npx concurrently \"npm run dev:main\" \"npm run dev:dashboard\" \"npm run dev:seller\" \"npm run dev:delivery\" --names \"MAIN,DASHBOARD,SELLER,DELIVERY\" --prefix colors",
+    "build:all": "npm run build --prefix aurevia_luxe_saas && npm run build --prefix \"aurevia_luxe_saas dashboard\" && npm run build --prefix \"aurevia_luxe_saas seller\" && npm run build --prefix \"aurevia_luxe_saas delivery\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

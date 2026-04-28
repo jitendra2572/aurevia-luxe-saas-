@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  /* Use Next.js font variables */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #B8860B;
+  --color-gold-soft: #C5A059;
+  --color-black-900: #000000;
+  --color-black-800: #0A0A0A;
+  --color-black-700: #121212;
+  --color-white-900: #ffffff;
+  --color-white-100: #F5F5F5;
+  
+  --breakpoint-xs: 480px;
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --gold: #D4AF37;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply uppercase tracking-widest font-serif;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold-500 text-black px-6 py-2 uppercase tracking-widest text-sm font-semibold hover:bg-gold-600 transition-all duration-300;
+  }
+  
+  .btn-outline {
+    @apply border border-gold-500 text-gold-500 px-6 py-2 uppercase tracking-widest text-sm font-semibold hover:bg-gold-500 hover:text-black transition-all duration-300;
+  }
+  
+  .card-luxury {
+    @apply bg-black-800 border border-gold-500/10 hover:border-gold-500/40 transition-all duration-500;
+  }
+}
+
+/* Animations */
+.glassmorphism {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.gold-text {
+  background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+input, select, textarea {
+  @apply bg-black-700 border border-gold-500/20 focus:border-gold-500 outline-none p-3 text-white-100 transition-all;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+}
